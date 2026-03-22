@@ -37,7 +37,7 @@ const Table = () => {
                         />
                       </div>
                       <p className="table-profile-name">
-                        {employee.basic_information.name}
+                        {`${employee.basic_information.first_name} ${employee.basic_information.last_name}`}
                       </p>
                     </div>
                   </Link>

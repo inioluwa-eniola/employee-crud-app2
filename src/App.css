@@ -86,6 +86,24 @@ body {
   align-items: center;
 }
 
+.navbar-logged-in-admin-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar-logged-in-admin-container svg {
+  color: var(--red);
+  cursor: pointer;
+}
+
+.navbar-logged-in-admin {
+  color: var(--subtext);
+  font-size: 0.9rem;
+}
+
+
 .btn {
   display: flex;
   justify-content: center;
@@ -96,6 +114,7 @@ body {
   border-radius: 0.5rem;
   border: none;
   outline: none;
+  cursor: pointer;
 }
 
 .btn-primary {
@@ -106,6 +125,12 @@ body {
 .btn-secondary {
   background-color: var(--btn-secondary-bg-color);
   color: var(--primary-text-color);
+}
+
+.btn-large {
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 500;
 }
 
 .header {
@@ -120,13 +145,12 @@ body {
 .header-add-employee-btn {
   font-weight: 500;
   cursor: pointer;
-  color: #FFF;
+  color: #fff;
   background-color: var(--btn-primary-bg-color);
 }
 
 .header-add-employee-btn:hover {
   background-color: var(--primary);
-
 }
 
 .header-input-toggle {
@@ -453,12 +477,10 @@ tr:last-child {
   flex-direction: column;
 }
 
-
 .employee-addition-address-minor-section {
   display: flex;
   flex-direction: column;
 }
-
 
 .employee-addition-age-container,
 .employee-addition-nationality-container {
@@ -477,12 +499,11 @@ textarea {
   min-height: 3rem;
 }
 
-
 .employee-addition-type-of-hire-container,
 .employee-addition-salary-container {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem
+  gap: 0.5rem;
 }
 
 select {
@@ -495,7 +516,6 @@ select {
   gap: 1rem;
 }
 
-
 .employee-addition-achievements-date-container,
 .employee-addition-achievements-container-detail {
   display: flex;
@@ -503,7 +523,7 @@ select {
   gap: 0.5rem;
 }
 
-.employee-addition-contributions-container{
+.employee-addition-contributions-container {
   display: grid;
   grid-template-columns: 1fr 2fr 4fr;
   gap: 1rem;
@@ -524,7 +544,7 @@ select {
 
 .employee-addition-submit-btn {
   background-color: var(--btn-primary-bg-color);
-  color: #FFF;
+  color: #fff;
   font-family: inherit;
   font-weight: 500;
   font-size: 1.125rem;
@@ -535,7 +555,7 @@ select {
   background-color: var(--primary);
 }
 
-.employee-addition-role-status-gender  {
+.employee-addition-role-status-gender {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
@@ -545,4 +565,83 @@ select {
 .employee-addition-gender-container {
   display: flex;
   flex-direction: column;
+}
+
+/* Styling for the login and signup page */
+.auth-container {
+  min-width: 400px;
+  max-width: 400px;
+  margin: auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card);
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.auth-form {
+  margin-top: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--border);
+}
+
+.form-error {
+  display: block;
+  background: #dc3545;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  padding: 0.1rem;
+  color: var(--text);
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 0.75rem;
+  border-radius: 0.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid #f5c6cb;
+}
+
+.auth-switch {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: #666666;
+}
+
+.auth-link {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
 }

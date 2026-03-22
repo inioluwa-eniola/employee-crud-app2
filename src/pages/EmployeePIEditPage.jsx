@@ -1,16 +1,69 @@
+import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router";
 import { IoArrowBackOutline } from "react-icons/io5";
+import { getEmployee } from "../services/employee";
+import { updatePI } from "../services/employee";
 
 const EmployeePIEditPage = () => {
-  const { id } = useParams()
+  const [employee, setEmployee] = useState(null);
+  const { id } = useParams();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchEmployee = async () => {
+      const employee = await getEmployee(id);
+      console.log({ employee });
+      setEmployee(employee);
+    };
+    fetchEmployee();
+  }, []);
+
+  useEffect(() => {
+    console.log(employee);
+  }, [employee]);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+    const data = Object.fromEntries(formData);
+    console.log({ data });
+
+    const payload = {
+      home_address: {
+        address: data.address_line_1,
+        address_line_2: data.address_line_2,
+        city: data.city,
+        state: data.state,
+        country: data.country,
+        postal_code: data.postal_code,
+      },
+      age: data.age,
+      nationality: data.nationality,
+      level_of_education: data.level_of_education,
+      degrees: [data.first_degree, data.second_degree],
+      hard_skills: data.hard_skills.split(", "),
+      soft_skills: data.soft_skills.split(", "),
+    };
+
+    const response = await updatePI(id, payload);
+    console.log({ response });
+    
+    if(response) navigate(`/employees/${id}`)
+  };
+
+  if (!employee) return null;
+
   return (
     <div className="page">
-      <div className="employee-addition-back" onClick={() => navigate(`/employees/${id}`)}>
+      <div
+        className="employee-addition-back"
+        onClick={() => navigate(`/employees/${id}`)}
+      >
         <IoArrowBackOutline />
         <p>Back</p>
       </div>
-      <form className="employee-addition-form">
+      <form onSubmit={handleSubmit} className="employee-addition-form">
         <div className="personal-information-input">
           <span className="personal-information-title">
             Personal Information
@@ -21,19 +74,55 @@ const EmployeePIEditPage = () => {
               <div className="employee-addition-address-section">
                 <input
                   className="employee-addition-address"
-                  id="address"
-                  name="address"
+                  id="address_line_1"
+                  name="address_line_1"
+                  value={employee.personal_information.home_address.address}
+                  onChange={(event) => {
+                    const { value } = event.target;
+                    setEmployee((prev) => {
+                      return {
+                        ...prev,
+                        personal_information: {
+                          ...prev.personal_information,
+                          home_address: {
+                            ...prev.personal_information.home_address,
+                            address: value,
+                          },
+                        },
+                      };
+                    });
+                  }}
                 />
-                <label htmlFor="address">Street Address</label>
+
+                <label htmlFor="address_line_1">Street Address</label>
               </div>
 
               <div className="employee-addition-address-section">
                 <input
                   className="employee-addition-address"
-                  id="address-line-2"
-                  name="address-line-2"
+                  id="address_line_2"
+                  name="address_line_2"
+                  value={
+                    employee.personal_information.home_address
+                      ?.address_line_2 ?? null
+                  }
+                  onChange={(event) => {
+                    const { value } = event.target;
+                    setEmployee((prev) => {
+                      return {
+                        ...prev,
+                        personal_information: {
+                          ...prev.personal_information,
+                          home_address: {
+                            ...prev.personal_information.home_address,
+                            address_line_2: value,
+                          },
+                        },
+                      };
+                    });
+                  }}
                 />
-                <label htmlFor="address-line-2">Address Line 2</label>
+                <label htmlFor="address_line_2">Address Line 2</label>
               </div>
 
               <div className="employee-addition-address-minor">
@@ -42,6 +131,22 @@ const EmployeePIEditPage = () => {
                     className="employee-addition-address"
                     id="city"
                     name="city"
+                    value={employee.personal_information.home_address.city}
+                    onChange={(event) => {
+                      const { value } = event.target;
+                      setEmployee((prev) => {
+                        return {
+                          ...prev,
+                          personal_information: {
+                            ...prev.personal_information,
+                            home_address: {
+                              ...prev.personal_information.home_address,
+                              city: value,
+                            },
+                          },
+                        };
+                      });
+                    }}
                   />
                   <label htmlFor="city">City</label>
                 </div>
@@ -51,6 +156,22 @@ const EmployeePIEditPage = () => {
                     className="employee-addition-address"
                     id="state"
                     name="state"
+                    value={employee.personal_information.home_address.state}
+                    onChange={(event) => {
+                      const { value } = event.target;
+                      setEmployee((prev) => {
+                        return {
+                          ...prev,
+                          personal_information: {
+                            ...prev.personal_information,
+                            home_address: {
+                              ...prev.personal_information.home_address,
+                              state: value,
+                            },
+                          },
+                        };
+                      });
+                    }}
                   />
                   <label htmlFor="state">State/Province/Region</label>
                 </div>
@@ -58,10 +179,28 @@ const EmployeePIEditPage = () => {
                 <div className="employee-addition-address-minor-section">
                   <input
                     className="employee-addition-address"
-                    id="postal-code"
-                    name="postal-code"
+                    id="postal_code"
+                    name="postal_code"
+                    value={
+                      employee.personal_information.home_address.postal_code
+                    }
+                    onChange={(event) => {
+                      const { value } = event.target;
+                      setEmployee((prev) => {
+                        return {
+                          ...prev,
+                          personal_information: {
+                            ...prev.personal_information,
+                            home_address: {
+                              ...prev.personal_information.home_address,
+                              postal_code: value,
+                            },
+                          },
+                        };
+                      });
+                    }}
                   />
-                  <label htmlFor="postal-code">ZIP/Postal Code</label>
+                  <label htmlFor="postal_code">ZIP/Postal Code</label>
                 </div>
 
                 <div className="employee-addition-address-minor-section">
@@ -69,6 +208,22 @@ const EmployeePIEditPage = () => {
                     className="employee-addition-address"
                     id="country"
                     name="country"
+                    value={employee.personal_information.home_address.country}
+                    onChange={(event) => {
+                      const { value } = event.target;
+                      setEmployee((prev) => {
+                        return {
+                          ...prev,
+                          personal_information: {
+                            ...prev.personal_information,
+                            home_address: {
+                              ...prev.personal_information.home_address,
+                              country: value,
+                            },
+                          },
+                        };
+                      });
+                    }}
                   />
                   <label htmlFor="country">Country</label>
                 </div>
@@ -85,6 +240,19 @@ const EmployeePIEditPage = () => {
                   type="number"
                   min={18}
                   max={70}
+                  value={employee.personal_information.age}
+                  onChange={(event) => {
+                    const { value } = event.target;
+                    setEmployee((prev) => {
+                      return {
+                        ...prev,
+                        personal_information: {
+                          ...prev.personal_information,
+                          age: value,
+                        },
+                      };
+                    });
+                  }}
                 />
                 <label htmlFor="age">Age</label>
               </div>
@@ -93,6 +261,19 @@ const EmployeePIEditPage = () => {
                   className="employee-addition-nationality"
                   id="nationality"
                   name="nationality"
+                  value={employee.personal_information.nationality}
+                  onChange={(event) => {
+                    const { value } = event.target;
+                    setEmployee((prev) => {
+                      return {
+                        ...prev,
+                        personal_information: {
+                          ...prev.personal_information,
+                          nationality: value,
+                        },
+                      };
+                    });
+                  }}
                 />
                 <label htmlFor="nationality">Nationality</label>
               </div>
@@ -104,28 +285,97 @@ const EmployeePIEditPage = () => {
               <div className="employee-addition-degree-section">
                 <input
                   className="employee-addition-degree"
-                  id="1st-degree"
-                  name="1st-degree"
+                  id="first_degree"
+                  name="first_degree"
+                  value={employee.personal_information.degrees[0] ?? ""}
+                  onChange={(event) => {
+                    const { value } = event.target;
+                    setEmployee((prev) => {
+                      const updatedDegrees = [
+                        ...prev.personal_information.degrees,
+                      ];
+                      updatedDegrees[0] = value;
+                      return {
+                        ...prev,
+                        personal_information: {
+                          ...prev.personal_information,
+                          degrees: updatedDegrees,
+                        },
+                      };
+                    });
+                  }}
                 />
-                <label htmlFor="1st-degree">1st Degree</label>
+                <label htmlFor="first_degree">1st Degree</label>
               </div>
 
               <div className="employee-addition-degree-section">
                 <input
                   className="employee-addition-degree"
-                  id="2nd-degree"
-                  name="2nd-degree"
+                  id="second_degree"
+                  name="second_degree"
+                  value={employee.personal_information.degrees[1] ?? ""}
+                  onChange={(event) => {
+                    const { value } = event.target;
+                    setEmployee((prev) => {
+                      const updatedDegrees = [
+                        ...prev.personal_information.degrees,
+                      ];
+                      updatedDegrees[1] = value;
+                      return {
+                        ...prev,
+                        personal_information: {
+                          ...prev.personal_information,
+                          degrees: updatedDegrees,
+                        },
+                      };
+                    });
+                  }}
                 />
-                <label htmlFor="2nd-degree">2nd Degree</label>
+                <label htmlFor="second_degree">2nd Degree</label>
               </div>
 
               <div className="employee-addition-degree-section">
                 <input
                   className="employee-addition-degree"
-                  id="3rd-degree"
-                  name="3rd-degree"
+                  id="third_degree"
+                  name="third_degree"
+                  value={employee.personal_information.degrees[2] ?? ""}
+                  onChange={(event) => {
+                    const { value } = event.target;
+                    setEmployee((prev) => {
+                      const updatedDegrees = [
+                        ...prev.personal_information.degrees,
+                      ];
+                      updatedDegrees[2] = value;
+                      return {
+                        ...prev,
+                        personal_information: {
+                          ...prev.personal_information,
+                          degrees: updatedDegrees,
+                        },
+                      };
+                    });
+                  }}
                 />
-                <label htmlFor="3rd-degree">3rd Degree</label>
+                <label htmlFor="third_degree">3rd Degree</label>
+              </div>
+              <div className="employee-addition-degree-section">
+                <input
+                  className="employee-addition-degree"
+                  id="level_of_education"
+                  name="level_of_education"
+                  value={employee.personal_information.level_of_education}
+                  onChange={(event) => {
+                    const { value } = event.target;
+                    setEmployee((prev) => {
+                      return {
+                        ...prev.personal_information,
+                        level_of_education: value,
+                      };
+                    });
+                  }}
+                />
+                <label htmlFor="level_of_education">Level of Education</label>
               </div>
             </div>
           </div>
@@ -133,22 +383,48 @@ const EmployeePIEditPage = () => {
             <p>Skills</p>
             <div className="employee-addition-skills-container">
               <div className="employee-addition-skills-section">
-                <label htmlFor="skill">Hard Skills</label>
+                <label htmlFor="hard_skills">Hard Skills</label>
                 <textarea
                   placeholder="Matplotlib, React, Springboot, Node.js, Tailwind CSS"
                   className="employee-addition-skill-textarea"
-                  id="skill"
-                  name="hard-skill"
+                  id="hard_skills"
+                  name="hard_skills"
+                  value={employee.personal_information.hard_skills.join(", ")}
+                  onChange={(event) => {
+                    const { value } = event.target;
+                    setEmployee((prev) => {
+                      return {
+                        ...prev,
+                        personal_information: {
+                          ...prev.personal_information,
+                          hard_skills: [...value.split(", ")],
+                        },
+                      };
+                    });
+                  }}
                 />
               </div>
 
               <div className="employee-addition-skills-section">
-                <label htmlFor="soft-skill">Soft Skills</label>
+                <label htmlFor="soft_skills">Soft Skills</label>
                 <textarea
                   placeholder="Teamwork, User-centricity, High Agency, Accountability"
                   className="employee-addition-skill-textarea"
-                  id="soft-skill"
-                  name="soft-skill"
+                  id="soft_skills"
+                  name="soft_skills"
+                  value={employee.personal_information.soft_skills.join(", ")}
+                  onChange={(event) => {
+                    const { value } = event.target;
+                    setEmployee((prev) => {
+                      return {
+                        ...prev,
+                        personal_information: {
+                          ...prev.personal_information,
+                          soft_skills: [...value.split(", ")],
+                        },
+                      };
+                    });
+                  }}
                 />
               </div>
             </div>

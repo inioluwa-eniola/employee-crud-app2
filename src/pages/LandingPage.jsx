@@ -1,12 +1,9 @@
 import React from "react";
 import { Link } from "react-router";
+import Navbar from "../components/Navbar";
+
 const LandingPage = () => {
-  return (
-    <div>
-      This is the landing page
-      <Link to="/employees" />
-    </div>
-  );
+  return <Navbar />;
 };
 
 export default LandingPage;

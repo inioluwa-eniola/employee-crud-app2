@@ -45,6 +45,10 @@ const EmployeeProfilePage = () => {
     fetchEmployee();
   }, [id]);
 
+  useEffect(() => {
+    console.log(employee)
+  }, [employee])
+
   if (!employee) return null;
 
   const {
@@ -75,7 +79,7 @@ const EmployeeProfilePage = () => {
                 {bi.image_url ? (
                   <img
                     src={bi?.image_url}
-                    alt={bi.name}
+                    alt={`${bi.first_name} ${bi.last_name}`}
                     className="employee-profile-sidebar-avatar-img"
                   />
                 ) : (
@@ -87,7 +91,7 @@ const EmployeeProfilePage = () => {
             </div>
             {/* employee profile and identity */}
             <div className="employee-profile-sidebar-identity">
-              <h2 className="employee-profile-sidebar-name">{bi.name}</h2>
+              <h2 className="employee-profile-sidebar-name">{`${bi.first_name} ${bi.last_name}`}</h2>
               <p className="employee-profile-sidebar-role">{bi.role}</p>
               <p className="employee-profile-sidebar-worker-id">
                 #{bi.worker_id}
@@ -120,7 +124,7 @@ const EmployeeProfilePage = () => {
                   <div>
                     <p className="employee-profile-sidebar-info-label">Phone</p>
                     <p className="employee-profile-sidebar-info-value">
-                      {pi.phone_number}
+                      {bi.phone_number}
                     </p>
                   </div>
                 </div>
@@ -233,7 +237,10 @@ const EmployeeProfilePage = () => {
                       <p>Address</p>
                       <div className="employee-profile-main-section-address">
                         <span>
-                          {pi.home_address.address} {pi.home_address.city},{" "}
+                          {pi.home_address.address}{" "}
+                          {pi.home_address.address_line_2 ?? ""}{" "}
+                          {pi.home_address.city} {pi.home_address.state ?? ""}
+                          {pi.home_address.city} {pi.home_address.country ?? ""},{" "}
                           {pi.home_address.postal_code}
                         </span>
                       </div>
@@ -286,7 +293,7 @@ const EmployeeProfilePage = () => {
                   </div>
                   <Link
                     className="link"
-                    to={`/employees/${id}/edit_job_information`}
+                    to={`/employees/${id}/edit_job_information`} 
                   >
                     <FiEdit3 className="employee-profile-main-section-header-edit-icon" />
                   </Link>
@@ -297,11 +304,11 @@ const EmployeeProfilePage = () => {
                     <p>Acievements</p>
                     <div className="employee-profile-main-section-achievements">
                       <ul>
-                        {ji.achievements.map((achievement, index) => (
+                        {ji.achievements.map((achievement, index) => achievement.date && (
                           <li key={index}>
                             <GoDotFill />
                             <span className="achivement-date">
-                              {new Date(achievement.date).toLocaleDateString(
+                              {achievement.date && new Date(achievement.date).toLocaleDateString(
                                 "en-US",
                                 {
                                   dateStyle: "long",
